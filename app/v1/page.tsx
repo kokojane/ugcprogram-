@@ -204,7 +204,7 @@ export default function V1Page() {
           <div style={{ maxWidth: "720px" }}>
             <div style={{ marginBottom: "40px", paddingBottom: "40px", borderBottom: `1px solid ${RULE}` }}>
               <div style={{ fontFamily: MONO, fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: DIM, marginBottom: "8px" }}>Max bonus · per viral video</div>
-              <div className="money-shimmer" style={{ fontFamily: SYNE, fontWeight: 800, lineHeight: 1, fontSize: "clamp(5rem,14vw,9rem)" }}>$3,000</div>
+              <div className="money-shimmer" style={{ fontFamily: SYNE, fontWeight: 800, lineHeight: 1, fontSize: "clamp(4rem,10vw,7rem)" }}>$3,000</div>
               <div style={{ fontFamily: MONO, fontSize: "12px", color: MUTED, marginTop: "10px" }}>if your video hits 10M+ views — on top of your guaranteed base</div>
             </div>
             <div style={{ marginBottom: "40px", paddingBottom: "40px", borderBottom: `1px solid ${RULE}` }}>
