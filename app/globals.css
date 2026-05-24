@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans:    var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-mono:    var(--font-space-mono), monospace;
+  --color-pink:   #F593B5;
+  --color-bg:     #1C2D3F;
+  --color-ink:    #FFFFFF;
+}
+
+/* ── Design tokens ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:      #1C2D3F;   /* Ditto navy */
+  --bg-alt:  #162333;   /* deeper navy */
+  --ink:     #FFFFFF;
+  --pink:    #F593B5;   /* Ditto brand pink */
+  --blue:    #537FB5;   /* Ditto brand blue */
+  --yellow:  #F6C41B;   /* Ditto brand yellow */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ── Marquee ── */
+.marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+}
+.marquee-track-reverse {
+  display: inline-flex;
+  animation: marquee-reverse 22s linear infinite;
+  will-change: transform;
+}
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── Grain overlay (lighter on light bg) ── */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── Glitch (uses blush bg to mask) ── */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.glitch::before {
+  color: #F593B5;
+  background: transparent;
+  clip-path: polygon(0 25%, 100% 25%, 100% 45%, 0 45%);
+  animation: g1 6s infinite linear;
+}
+.glitch::after {
+  color: rgba(255,255,255,0.25);
+  background: transparent;
+  clip-path: polygon(0 65%, 100% 65%, 100% 85%, 0 85%);
+  animation: g2 6s infinite linear;
+}
+@keyframes g1 {
+  0%,88%,100% { transform: none; opacity: 0; }
+  89% { transform: translateX(-4px) skewX(-2deg); opacity: 1; }
+  91% { transform: translateX(4px); opacity: 1; }
+  93% { transform: none; opacity: 0; }
+}
+@keyframes g2 {
+  0%,82%,100% { transform: none; opacity: 0; }
+  83% { transform: translateX(4px) skewX(2deg); opacity: 1; }
+  85% { transform: translateX(-4px); opacity: 1; }
+  87% { transform: none; opacity: 0; }
+}
+
+/* ── Blink cursor ── */
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+/* ── Pulse dot ── */
+@keyframes pulseDot {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%     { transform: scale(1.5); opacity: 0.5; }
+}
+.pulse-dot { animation: pulseDot 1.4s ease-in-out infinite; }
+
+/* ── Kiss print ── */
+@keyframes kissAppear {
+  0%   { transform: translate(-50%,-50%) scale(0) rotate(var(--r,-15deg)); opacity: 0; }
+  20%  { transform: translate(-50%,-50%) scale(1.5) rotate(var(--r,-15deg)); opacity: 1; }
+  55%  { transform: translate(-50%,-50%) scale(1) rotate(var(--r,-15deg)); opacity: 0.85; }
+  100% { transform: translate(-50%,-50%) scale(0.8) rotate(var(--r,-15deg)); opacity: 0; }
+}
+.kiss-print {
+  animation: kissAppear 1.8s ease forwards;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+/* ── Money shimmer (gold sweep across pink text) ── */
+@keyframes moneyShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.money-shimmer {
+  background: linear-gradient(
+    105deg,
+    #F593B5 0%,
+    #F593B5 42%,
+    #ffffff 50%,
+    #F593B5 58%,
+    #F593B5 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: moneyShimmer 2.4s linear infinite;
+}
+
+/* ── Kiss counter pop ── */
+@keyframes counterPop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.counter-pop { animation: counterPop 0.3s ease forwards; }
